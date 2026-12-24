@@ -1,0 +1,70 @@
+
+{% extends "base.html" %}
+
+{% block title %}Update Complaint Status{% endblock %}
+
+{% block content %}
+
+<div class="form-wrap">
+
+    <h2>Update Complaint Status</h2>
+
+    <p>Update the progress of the assigned sanitation complaint.</p>
+
+    <div class="complaint-details">
+
+        <h3>Complaint Details</h3>
+
+        <p><b>Complaint ID:</b> {{ complaint.id }}</p>
+
+        <p><b>Category:</b> {{ complaint.category }}</p>
+
+        <p><b>Location:</b> {{ complaint.location }}</p>
+
+        <p><b>Description:</b> {{ complaint.description }}</p>
+
+        <p><b>Current Status:</b> {{ complaint.status }}</p>
+
+    </div>
+
+    <form method="POST">
+
+        <label>Update Status</label>
+
+        <select name="status" required>
+
+            <option value="In Progress"
+                {% if complaint.status == 'In Progress' %}selected{% endif %}>
+                In Progress
+            </option>
+
+            <option value="Resolved"
+                {% if complaint.status == 'Resolved' %}selected{% endif %}>
+                Resolved
+            </option>
+
+        </select>
+
+        <label>Work Remarks</label>
+
+        <textarea
+            name="staff_remark"
+            rows="5"
+            placeholder="Describe the work completed or action taken"
+            required>{{ complaint.staff_remark or '' }}</textarea>
+
+        <button type="submit">
+            Update Status
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('staff_dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

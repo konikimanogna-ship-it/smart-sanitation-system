@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2>Welcome, {{ session.get('name') }}!</h2>
+
+    <p>Student Dashboard</p>
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Pending Complaints</h3>
+            <p>{{ counts['Pending'] }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ counts['In Progress'] }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved Complaints</h3>
+            <p>{{ counts['Resolved'] }}</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-actions">
+
+        <a href="{{ url_for('student.complaint_form') }}" class="btn">
+            Submit New Complaint
+        </a>
+
+        <a href="{{ url_for('student.my_complaints') }}" class="btn">
+            Track My Complaints
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Complaints{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>My Complaints</h2>
+
+    <p>View and track your submitted sanitation complaints.</p>
+
+    {% if complaints %}
+
+    <table>
+
+        <tr>
+            <th>Complaint ID</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Status</th>
+            <th>Department Head Remark</th>
+        </tr>
+
+        {% for c in complaints %}
+
+        <tr>
+
+            <td>{{ c.id }}</td>
+
+            <td>{{ c.category }}</td>
+
+            <td>{{ c.location }}</td>
+
+            <td>{{ c.description }}</td>
+
+            <td>
+                {% if c.image_filename %}
+                    <a href="{{ url_for('static', filename='uploads/complaint_images/' ~ c.image_filename) }}" target="_blank">
+                        View Image
+                    </a>
+                {% else %}
+                    No Image
+                {% endif %}
+            </td>
+
+            <td>
+                <span class="status {{ c.status|replace(' ', '-') }}">
+                    {{ c.status }}
+                </span>
+            </td>
+
+            <td>
+                {{ c.admin_remark or 'Waiting for action' }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+        <p>You have not submitted any complaints yet.</p>
+
+        <a href="{{ url_for('student.complaint_form') }}" class="btn">
+            Submit New Complaint
+        </a>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="{{ url_for('student.student_dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

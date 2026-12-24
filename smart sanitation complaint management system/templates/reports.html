@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Complaint Reports{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Sanitation Complaint Reports</h2>
+
+    <p>View the overall performance of sanitation complaint management.</p>
+
+    <!-- Report Statistics -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <p>{{ pending }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ progress }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved</h3>
+            <p>{{ resolved }}</p>
+        </div>
+
+    </div>
+
+    <!-- Complaint Report Table -->
+
+    <h2>Complaint Details Report</h2>
+
+    {% if complaints %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>user Name</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Department Head Remarks</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for c in complaints %}
+
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.student_name }}</td>
+                <td>{{ c.category }}</td>
+                <td>{{ c.location }}</td>
+
+                <td>
+                    <span class="status {{ c.status|replace(' ', '-') }}">
+                        {{ c.status }}
+                    </span>
+                </td>
+
+                <td>{{ c.admin_remark or 'No remarks' }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No complaint records available.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('head_dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

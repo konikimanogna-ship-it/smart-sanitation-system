@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2>Sanitation Staff Dashboard</h2>
+
+    <p>Welcome, {{ session.get('name') }}!</p>
+
+    <!-- Complaint Statistics -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Assigned</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <p>{{ pending }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ progress }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved</h3>
+            <p>{{ resolved }}</p>
+        </div>
+
+    </div>
+
+    <!-- Pie Chart -->
+
+    <div class="chart-container">
+
+        <h2>Complaint Status Analysis</h2>
+
+        <canvas id="complaintChart"></canvas>
+
+    </div>
+
+    <!-- Assigned Complaints -->
+
+    <h2>My Assigned Complaints</h2>
+
+    {% if complaints %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for c in complaints %}
+
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.category }}</td>
+                <td>{{ c.location }}</td>
+                <td>{{ c.description }}</td>
+                <td>{{ c.status }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No complaints assigned yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+
+</div>
+
+<!-- Chart.js Library -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const pending = {{ pending | default(0) | tojson }};
+    const progress = {{ progress | default(0) | tojson }};
+    const resolved = {{ resolved | default(0) | tojson }};
+
+    const ctx = document.getElementById('complaintChart');
+
+    new Chart(ctx, {
+
+        type: 'pie',
+
+        data: {
+
+            labels: [
+                'Pending',
+                'In Progress',
+                'Resolved'
+            ],
+
+            datasets: [{
+
+                data: [
+                    pending,
+                    progress,
+                    resolved
+                ],
+
+                backgroundColor: [
+                    '#f39c12',
+                    '#3498db',
+                    '#2ecc71'
+                ],
+
+                borderWidth: 2
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+                    position: 'bottom'
+                },
+
+                title: {
+                    display: true,
+                    text: 'Complaint Status Distribution'
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+{% endblock %}

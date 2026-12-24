@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Complaint{% endblock %}
+
+{% block content %}
+
+<div class="form-wrap">
+
+    <h2>Submit Sanitation Complaint</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Complaint Category</label>
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="Garbage Overflow">Garbage Overflow</option>
+            <option value="Blocked Drain">Blocked Drain</option>
+            <option value="Unclean Public Area">Unclean Public Area</option>
+            <option value="Overflowing Dustbin">Overflowing Dustbin</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Complaint Location</label>
+        <input
+            type="text"
+            name="location"
+            placeholder="Enter complaint location"
+            required
+        >
+
+        <label>Complaint Description</label>
+        <textarea
+            name="description"
+            placeholder="Describe the sanitation problem"
+            required
+        ></textarea>
+
+        <label>Upload Complaint Image</label>
+        <input
+            type="file"
+            name="complaint_image"
+            accept="image/png,image/jpeg,image/webp"
+        >
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <p>
+        <a href="{{ url_for('student.student_dashboard') }}">
+            Back to Dashboard
+        </a>
+    </p>
+
+</div>
+
+{% endblock %}

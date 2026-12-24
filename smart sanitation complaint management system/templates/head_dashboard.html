@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}Department Head Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <h2>Department Head Dashboard</h2>
+
+    <p>Welcome, {{ session.get('name') }}!</p>
+
+    <p>Monitor and manage student sanitation complaints.</p>
+
+    <!-- Complaint Statistics -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <h3>Total Complaints</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Complaints</h3>
+            <p>{{ pending }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ progress }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved Complaints</h3>
+            <p>{{ resolved }}</p>
+        </div>
+
+    </div>
+
+    <!-- Recent Complaints -->
+
+    <h2>Recent Complaints</h2>
+
+    {% if complaints %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Complaint ID</th>
+                <th>Student Name</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for c in complaints %}
+
+            <tr>
+                <td>{{ c.id }}</td>
+                <td>{{ c.student_name }}</td>
+                <td>{{ c.category }}</td>
+                <td>{{ c.location }}</td>
+
+                <td>
+                    <span class="status {{ c.status|replace(' ', '-') }}">
+                        {{ c.status }}
+                    </span>
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No complaints received yet.</p>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="{{ url_for('manage_complaints') }}" class="btn">
+        Manage All Complaints
+    </a>
+
+</div>
+
+{% endblock %}

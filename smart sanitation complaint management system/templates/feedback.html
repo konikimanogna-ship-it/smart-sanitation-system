@@ -1,0 +1,41 @@
+
+{% extends "base.html" %}
+
+{% block title %}Submit Feedback{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2>Submit Your Feedback</h2>
+    <p>Share your experience with our Smart Sanitation System.</p>
+
+    <form method="POST" action="{{ url_for('feedback') }}">
+
+        <label for="rating">Rate Our Service:</label>
+        <select name="rating" id="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">Excellent</option>
+            <option value="4">Very Good</option>
+            <option value="3">Good</option>
+            <option value="2">Average</option>
+            <option value="1">Poor</option>
+        </select>
+
+        <br><br>
+
+        <label for="message">Your Feedback:</label>
+        <textarea
+            name="message"
+            id="message"
+            rows="5"
+            placeholder="Write your feedback here..."
+            required></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+</div>
+
+{% endblock %}
